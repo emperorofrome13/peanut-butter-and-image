@@ -1,0 +1,15 @@
+# Local saved guides can contain private prompt files. Do not publish them.
+guide-library/
+
+# Local release artifacts
+release/
+*.zip
+
+# Runtime and editor noise
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.env
+.env.*
+

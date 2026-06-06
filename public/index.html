@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Guide Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="guide-panel" aria-label="Markdown prompt guides">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Guide Library</p>
+            <h1>Prompt Guide Studio</h1>
+          </div>
+          <span id="guideCount" class="count-pill">0 active</span>
+        </div>
+
+        <div id="dropZone" class="drop-zone">
+          <strong>Drop markdown, folders, or images</strong>
+          <span>Use style guides for T2I/I2I prompts. Images become visual references.</span>
+        </div>
+
+        <div class="file-actions">
+          <label class="icon-button">
+            <span aria-hidden="true">MD</span>
+            Files
+            <input id="mdFileInput" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple />
+          </label>
+          <label class="icon-button">
+            <span aria-hidden="true">DIR</span>
+            Folder
+            <input id="folderInput" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple webkitdirectory />
+          </label>
+          <label class="icon-button">
+            <span aria-hidden="true">IMG</span>
+            Images
+            <input id="imageInput" type="file" accept="image/*" multiple />
+          </label>
+        </div>
+
+        <div id="guideList" class="guide-list" aria-live="polite"></div>
+      </section>
+
+      <section class="workspace" aria-label="Prompt workspace">
+        <svg id="lineLayer" class="line-layer" aria-hidden="true"></svg>
+
+        <div id="promptCore" class="prompt-core">
+          <div class="core-heading">
+            <div>
+              <p class="eyebrow">LM Studio</p>
+              <h2>Build the output prompt</h2>
+            </div>
+            <div id="modelState" class="model-state">Uses loaded model</div>
+          </div>
+
+          <label class="field-label" for="promptInput">Main prompt</label>
+          <textarea id="promptInput" placeholder="Describe the image you want, then activate any markdown guides that should shape the result."></textarea>
+
+          <div class="controls-row">
+            <label class="toggle">
+              <input id="negativeToggle" type="checkbox" checked />
+              <span></span>
+              Negative prompt
+            </label>
+
+            <label class="compact-field">
+              Prompts
+              <input id="promptCount" type="number" min="1" max="20" value="1" />
+            </label>
+
+            <label class="compact-field">
+              Words
+              <input id="wordLimit" type="number" min="1" placeholder="blank" />
+            </label>
+          </div>
+
+          <div class="image-mode-row" aria-label="Image prompt mode">
+            <span>Image mode</span>
+            <label>
+              <input type="radio" name="imageMode" value="t2i" checked />
+              Describe for T2I
+            </label>
+            <label>
+              <input type="radio" name="imageMode" value="i2i" />
+              Edit / I2I
+            </label>
+          </div>
+
+          <div id="imageStrip" class="image-strip"></div>
+
+          <div class="action-row">
+            <button id="generateButton" class="primary-button" type="button">
+              Generate prompt
+            </button>
+            <button id="clearButton" class="secondary-button" type="button">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <section class="output-panel" aria-label="Generated output">
+          <div class="output-heading">
+            <p class="eyebrow">Output</p>
+            <button id="copyButton" class="secondary-button small" type="button">Copy</button>
+          </div>
+          <pre id="outputText">Generated prompts will appear here.</pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

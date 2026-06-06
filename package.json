@@ -1,0 +1,13 @@
+{
+  "name": "pbi2",
+  "version": "1.0.0",
+  "description": "Peanut Butter and Image, a local LM Studio based prompt enhancer for text and image prompt workflows.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
